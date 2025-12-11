@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión Académica - Sideral Carreon</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <div class="university-seal"></div>
+                <div class="brand-text">
+                    <span class="brand-name">Sideral Carreon</span>
+                    <span class="brand-tagline">Excelencia Académica</span>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="nav-link">Inicio</a>
+                <a href="#" class="nav-link active">Sistema</a>
+                <a href="#" class="nav-link">Ayuda</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="main-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h3>Gestión Académica</h3>
+                <p>Portal Administrativo</p>
+            </div>
+            <nav class="sidebar-menu">
+                <a href="#" class="menu-item active" onclick="mostrarSeccion('dashboard')">
+                    <div class="menu-icon dashboard-icon"></div>
+                    <span>Panel Principal</span>
+                </a>
+                <a href="#" class="menu-item" onclick="mostrarSeccion('lista')">
+                    <div class="menu-icon students-icon"></div>
+                    <span>Estudiantes</span>
+                </a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="content-header">
+                <div class="page-title">
+                    <h1>Sistema de Gestión de Alumnos</h1>
+                    <p class="breadcrumb">Inicio / Sistema / Gestión de Alumnos</p>
+                </div>
+                <div class="user-info">
+                    <span class="user-name">Administrador</span>
+                    <div class="user-avatar"></div>
+                </div>
+            </div>
+
+            <!-- Dashboard Section -->
+            <div id="dashboard-section" class="content-section active">
+                <div class="dashboard-grid">
+                    <!-- Stats Cards -->
+                    <div class="stats-row">
+                        <div class="stat-card">
+                            <div class="stat-icon stat-icon-students"></div>
+                            <div class="stat-info">
+                                <span class="stat-label">Total Alumnos</span>
+                                <span class="stat-value" id="stat-total">0</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon stat-icon-active"></div>
+                            <div class="stat-info">
+                                <span class="stat-label">Activos</span>
+                                <span class="stat-value" id="stat-activos">0</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon stat-icon-new"></div>
+                            <div class="stat-info">
+                                <span class="stat-label">En Riesgo</span>
+                                <span class="stat-value" id="stat-riesgo">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Cards -->
+                    <div class="actions-section">
+                        <h2 class="section-title">Acciones Disponibles</h2>
+                        
+                        <div class="action-cards">
+                            <div class="action-card">
+                                <div class="action-icon add-icon"></div>
+                                <div class="action-content">
+                                    <h3>Registrar Alumno</h3>
+                                    <p>Agregar un nuevo estudiante al sistema académico</p>
+                                    <button class="action-button primary" onclick="mostrarFormularioAgregar()">Agregar Alumno</button>
+                                </div>
+                            </div>
+
+                            <div class="action-card">
+                                <div class="action-icon edit-icon"></div>
+                                <div class="action-content">
+                                    <h3>Editar Información</h3>
+                                    <p>Modificar datos y registros de estudiantes</p>
+                                    <button class="action-button secondary" onclick="mostrarSeccion('lista')">Editar Alumno</button>
+                                </div>
+                            </div>
+
+                            <div class="action-card">
+                                <div class="action-icon view-icon"></div>
+                                <div class="action-content">
+                                    <h3>Consultar Alumnos</h3>
+                                    <p>Ver y buscar en la base de datos de estudiantes</p>
+                                    <button class="action-button tertiary" onclick="mostrarSeccion('lista')">Mostrar Alumnos</button>
+                                </div>
+                            </div>
+
+                            <div class="action-card">
+                                <div class="action-icon delete-icon"></div>
+                                <div class="action-content">
+                                    <h3>Eliminar Registro</h3>
+                                    <p>Remover estudiante del sistema (acción permanente)</p>
+                                    <button class="action-button danger" onclick="mostrarSeccion('lista')">Eliminar Alumno</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lista de Alumnos Section -->
+            <div id="lista-section" class="content-section">
+                <div class="tabla-header">
+                    <h2 class="section-title">Lista de Alumnos</h2>
+                    <div class="tabla-controles">
+                        <input type="text" id="buscar-input" class="search-input" placeholder="Buscar por nombre, código o DNI..." onkeyup="buscarAlumno()">
+                        <button class="btn-primary" onclick="mostrarFormularioAgregar()">+ Nuevo Alumno</button>
+                    </div>
+                </div>
+                
+                <div class="tabla-container">
+                    <table class="tabla-alumnos">
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Nombre Completo</th>
+                                <th>DNI</th>
+                                <th>Carrera</th>
+                                <th>Ciclo</th>
+                                <th>Promedio</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-body">
+                            <tr>
+                                <td colspan="8" class="loading">Cargando datos...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal para Agregar/Editar Alumno -->
+    <div id="modal-alumno" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Agregar Nuevo Alumno</h2>
+                <span class="close" onclick="cerrarModal()">&times;</span>
+            </div>
+            <form id="form-alumno" onsubmit="guardarAlumno(event)">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="codigo">Código de Alumno *</label>
+                        <input type="text" id="codigo" name="codigo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="dni">DNI *</label>
+                        <input type="text" id="dni" name="dni" maxlength="8" pattern="[0-9]{8}" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="nombre">Nombre *</label>
+                        <input type="text" id="nombre" name="nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="apellido">Apellido *</label>
+                        <input type="text" id="apellido" name="apellido" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="telefono">Teléfono</label>
+                        <input type="text" id="telefono" name="telefono" maxlength="9" pattern="[0-9]{9}">
+                    </div>
+                    <div class="form-group">
+                        <label for="fechaNacimiento">Fecha de Nacimiento</label>
+                        <input type="date" id="fechaNacimiento" name="fechaNacimiento">
+                    </div>
+                    <div class="form-group">
+                        <label for="fechaIngreso">Fecha de Ingreso</label>
+                        <input type="date" id="fechaIngreso" name="fechaIngreso">
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="direccion">Dirección</label>
+                        <input type="text" id="direccion" name="direccion">
+                    </div>
+                    <div class="form-group">
+                        <label for="carrera">Carrera *</label>
+                        <select id="carrera" name="carrera" required>
+                            <option value="">Seleccione...</option>
+                            <option value="Ingeniería de Sistemas">Ingeniería de Sistemas</option>
+                            <option value="Administración de Empresas">Administración de Empresas</option>
+                            <option value="Derecho">Derecho</option>
+                            <option value="Medicina">Medicina</option>
+                            <option value="Ingeniería Civil">Ingeniería Civil</option>
+                            <option value="Psicología">Psicología</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="ciclo">Ciclo *</label>
+                        <input type="number" id="ciclo" name="ciclo" min="1" max="12" value="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="promedio">Promedio</label>
+                        <input type="number" id="promedio" name="promedio" min="0" max="20" step="0.1" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="estado">Estado</label>
+                        <select id="estado" name="estado">
+                            <option value="Activo">Activo</option>
+                            <option value="Inactivo">Inactivo</option>
+                            <option value="Egresado">Egresado</option>
+                            <option value="Retirado">Retirado</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="cerrarModal()">Cancelar</button>
+                    <button type="submit" class="btn-primary" id="btn-guardar">Guardar Alumno</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notificaciones -->
+    <div id="notificacion" class="notificacion"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Sideral Carreon</h4>
+                <p>Sistema de Gestión Académica v2.0</p>
+            </div>
+            <div class="footer-section">
+                <p>Campus Principal: Av. Universitaria 1234</p>
+                <p>Tel: +51 (01) 234-5678 | Email: info@sideralcarreon.edu.pe</p>
+            </div>
+            <div class="footer-section">
+                <p>&copy; 2024 Sideral Carreon</p>
+                <p>Todos los derechos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

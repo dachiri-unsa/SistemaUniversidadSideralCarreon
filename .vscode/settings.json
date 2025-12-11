@@ -1,0 +1,7 @@
+{
+    "java.project.referencedLibraries": [
+        "lib/**/*.jar",
+        "/home/achiri/1-Proyectos_Achiri/Descargas_codigo/Apache_Tomcat/apache-tomcat-9.0.113/lib/servlet-api.jar",
+        "webapp/WEB-INF/lib/gson-2.10.1.jar"
+    ]
+}
