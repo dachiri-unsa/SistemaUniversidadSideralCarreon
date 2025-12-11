@@ -10,11 +10,6 @@ import controlador.*;
 import modelo.*;
 import repositorio.*;
 
-
-/**
- * Capa de servicio que contiene la lógica de negocio adicional
- * Esta clase complementa al controlador con operaciones más complejas
- */
 public class AlumnoService {
     
     private IAlumnoRepository repositorio;
@@ -28,12 +23,6 @@ public class AlumnoService {
         this.repositorio = AlumnoRepositoryMemoria.getInstancia();
     }
     
-    // ==================== VALIDACIONES DE NEGOCIO ====================
-    
-    /**
-     * Valida que un código de alumno tenga el formato correcto
-     * Formato esperado: 4 dígitos del año + 3 dígitos secuenciales (ej: 2024001)
-     */
     public boolean validarFormatoCodigoAlumno(String codigo) {
         if (codigo == null || codigo.length() != 7) {
             return false;
@@ -41,9 +30,6 @@ public class AlumnoService {
         return codigo.matches("\\d{7}");
     }
     
-    /**
-     * Genera un código de alumno único
-     */
     public String generarCodigoAlumno() {
         int anioActual = LocalDate.now().getYear();
         List<Alumno> alumnos = repositorio.obtenerTodos();
@@ -93,9 +79,7 @@ public class AlumnoService {
         int edad = calcularEdad(fechaNacimiento);
         return edad >= edadMinima;
     }
-    
-    // ==================== OPERACIONES DE NEGOCIO ====================
-    
+        
     /**
      * Procesa la matrícula de un alumno
      */

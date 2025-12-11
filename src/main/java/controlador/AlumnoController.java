@@ -6,11 +6,6 @@ import java.util.Optional;
 import modelo.*;
 import repositorio.*;;
 
-/**
- * Controlador principal para la gestión de Alumnos
- * Maneja toda la lógica de negocio y validaciones
- * Actúa como intermediario entre la vista y el repositorio
- */
 public class AlumnoController {
     
     private IAlumnoRepository repositorio;
@@ -24,9 +19,7 @@ public class AlumnoController {
     public AlumnoController() {
         this.repositorio = AlumnoRepositoryMemoria.getInstancia();
     }
-    
-    // ==================== OPERACIONES CRUD ====================
-    
+        
     /**
      * Crear un nuevo alumno
      * Valida todos los datos antes de guardar
@@ -203,8 +196,6 @@ public class AlumnoController {
         }
     }
     
-    // ==================== OPERACIONES DE BÚSQUEDA ====================
-    
     /**
      * Buscar alumno por código
      */
@@ -346,9 +337,7 @@ public class AlumnoController {
                 "Error al buscar por estado: " + e.getMessage());
         }
     }
-    
-    // ==================== ESTADÍSTICAS ====================
-    
+        
     /**
      * Obtener estadísticas generales
      */
@@ -391,9 +380,7 @@ public class AlumnoController {
                 "Error al obtener alumnos en riesgo: " + e.getMessage());
         }
     }
-    
-    // ==================== OPERACIONES ADICIONALES ====================
-    
+        
     /**
      * Cambiar el estado de un alumno
      */
