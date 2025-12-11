@@ -6,25 +6,13 @@ import java.util.List;
 import java.util.Optional;
 
 import modelo.*;
-/**
- * Implementación del repositorio usando MySQL
- * Esta clase demuestra cómo extender el sistema para usar base de datos
- * 
- * REQUISITOS:
- * - MySQL Connector/J (JDBC Driver)
- * - Base de datos MySQL configurada
- * 
- * CONFIGURACIÓN:
- * 1. Agregar mysql-connector-java al classpath
- * 2. Crear la base de datos y tablas (ver script SQL al final)
- * 3. Ajustar credenciales de conexión
- */
+
 public class AlumnoRepositoryMySQL implements IAlumnoRepository {
     
     // Configuración de conexión
     private static final String URL = "jdbc:mysql://localhost:3306/sideral_carreon";
     private static final String USER = "root";
-    private static final String PASSWORD = "tu_password";
+    private static final String PASSWORD = "";
     
     // Instancia única (Singleton)
     private static AlumnoRepositoryMySQL instancia;
@@ -428,56 +416,3 @@ public class AlumnoRepositoryMySQL implements IAlumnoRepository {
     }
 }
 
-/*
- * ============================================================================
- * SCRIPT SQL PARA CREAR LA BASE DE DATOS
- * ============================================================================
- * 
- * Ejecuta este script en MySQL para crear la base de datos y la tabla:
- * 
- * -- Crear la base de datos
- * CREATE DATABASE IF NOT EXISTS sideral_carreon
- * CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
- * 
- * USE sideral_carreon;
- * 
- * -- Crear la tabla de alumnos
- * CREATE TABLE IF NOT EXISTS alumnos (
- *     id INT AUTO_INCREMENT PRIMARY KEY,
- *     codigo_alumno VARCHAR(10) NOT NULL UNIQUE,
- *     nombre VARCHAR(100) NOT NULL,
- *     apellido VARCHAR(100) NOT NULL,
- *     dni VARCHAR(8) NOT NULL UNIQUE,
- *     fecha_nacimiento DATE,
- *     direccion VARCHAR(255),
- *     telefono VARCHAR(9),
- *     email VARCHAR(100) NOT NULL,
- *     carrera VARCHAR(100) NOT NULL,
- *     ciclo INT NOT NULL CHECK (ciclo BETWEEN 1 AND 12),
- *     promedio DECIMAL(4,2) NOT NULL CHECK (promedio BETWEEN 0 AND 20),
- *     estado ENUM('Activo', 'Inactivo', 'Egresado', 'Retirado') DEFAULT 'Activo',
- *     fecha_ingreso DATE NOT NULL,
- *     creditos_acumulados INT DEFAULT 0,
- *     fecha_registro TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
- *     fecha_actualizacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
- *     INDEX idx_codigo (codigo_alumno),
- *     INDEX idx_dni (dni),
- *     INDEX idx_carrera (carrera),
- *     INDEX idx_estado (estado),
- *     INDEX idx_nombre (nombre, apellido)
- * ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
- * 
- * -- Insertar datos de prueba
- * INSERT INTO alumnos (codigo_alumno, nombre, apellido, dni, fecha_nacimiento, 
- *                     direccion, telefono, email, carrera, ciclo, promedio, 
- *                     estado, fecha_ingreso, creditos_acumulados) VALUES
- * ('2020001', 'Juan Carlos', 'Pérez García', '12345678', '2000-05-15',
- *  'Av. Principal 123, Lima', '987654321', 'juan.perez@sideral.edu.pe',
- *  'Ingeniería de Sistemas', 5, 15.5, 'Activo', '2020-03-01', 120),
- * 
- * ('2021002', 'María Fernanda', 'García López', '87654321', '2001-08-20',
- *  'Calle Secundaria 456, Lima', '912345678', 'maria.garcia@sideral.edu.pe',
- *  'Administración de Empresas', 3, 16.2, 'Activo', '2021-03-01', 75);
- * 
- * ============================================================================
- */

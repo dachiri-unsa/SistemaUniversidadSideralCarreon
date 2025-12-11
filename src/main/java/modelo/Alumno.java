@@ -5,7 +5,7 @@ public class Alumno extends Persona {
     private String carrera;
     private int ciclo;
     private double promedio;
-    private String estado; // Activo, Inactivo, Egresado, Retirado
+    private String estado; 
     private String fechaIngreso;
     private int creditosAcumulados;
 
@@ -122,31 +122,31 @@ public class Alumno extends Persona {
         return datosPersonalesValidos && datosAcademicosValidos;
     }
 
-    // Método para calcular si el alumno está en riesgo académico
+    // metodo para calcular si el alumno está en riesgo académico
     public boolean enRiesgoAcademico() {
         return promedio < 11.0 && estado.equals("Activo");
     }
 
-    // Método para verificar si puede avanzar de ciclo
+    // metodo para verificar si puede avanzar de ciclo
     public boolean puedeAvanzarCiclo() {
         return promedio >= 13.0 && estado.equals("Activo") && ciclo < 12;
     }
 
-    // Método para avanzar al siguiente ciclo
+    // metodo para avanzar al siguiente ciclo
     public void avanzarCiclo() {
         if (puedeAvanzarCiclo()) {
             this.ciclo++;
         }
     }
 
-    // Método para actualizar el promedio
+    // metodo para actualizar el promedio
     public void actualizarPromedio(double nuevoPromedio) {
         if (nuevoPromedio >= 0 && nuevoPromedio <= 20) {
             this.promedio = nuevoPromedio;
         }
     }
 
-    // Método para cambiar el estado del alumno
+    // metodo para cambiar el estado del alumno
     public void cambiarEstado(String nuevoEstado) {
         String[] estadosValidos = {"Activo", "Inactivo", "Egresado", "Retirado"};
         for (String estado : estadosValidos) {
@@ -157,19 +157,19 @@ public class Alumno extends Persona {
         }
     }
 
-    // Método para agregar créditos
+    // metodo para agregar créditos
     public void agregarCreditos(int creditos) {
         if (creditos > 0) {
             this.creditosAcumulados += creditos;
         }
     }
 
-    // Método para verificar si puede graduarse
+    // metodo para verificar si puede graduarse
     public boolean puedeGraduarse(int creditosRequeridos) {
         return creditosAcumulados >= creditosRequeridos && promedio >= 11.0;
     }
 
-    // Método para obtener nivel académico
+    // metodo para obtener nivel académico
     public String getNivelAcademico() {
         if (ciclo <= 2) return "Inicial";
         if (ciclo <= 6) return "Intermedio";
@@ -177,7 +177,7 @@ public class Alumno extends Persona {
         return "Finalizando";
     }
 
-    // Método toString mejorado
+    // metodo toString mejorado
     @Override
     public String toString() {
         return String.format(
@@ -187,7 +187,7 @@ public class Alumno extends Persona {
         );
     }
 
-    // Método para obtener información resumida
+    // metodo para obtener información resumida
     public String obtenerResumen() {
         return String.format(
             "%s - %s (%s)\nCarrera: %s | Ciclo: %d | Promedio: %.2f\nEstado: %s",

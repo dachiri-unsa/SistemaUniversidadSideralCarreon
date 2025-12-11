@@ -81,13 +81,13 @@ public abstract class Persona {
         this.email = email;
     }
 
-    // Método abstracto para obtener nombre completo
+    // metodo abstracto para obtener nombre completo
     public abstract String getNombreCompleto();
 
-    // Método abstracto para validar datos
+    // metodo abstracto para validar datos
     public abstract boolean validarDatos();
 
-    // Método toString
+    // metodo toString
     @Override
     public String toString() {
         return "Persona{" +
@@ -101,20 +101,20 @@ public abstract class Persona {
                 '}';
     }
 
-    // Método para validar formato de email
+    // metodo para validar formato de email
     protected boolean validarEmail(String email) {
         if (email == null || email.isEmpty()) return false;
         String regex = "^[A-Za-z0-9+_.-]+@(.+)$";
         return email.matches(regex);
     }
 
-    // Método para validar DNI (8 dígitos)
+    // metodo para validar DNI (8 dígitos)
     protected boolean validarDNI(String dni) {
         if (dni == null || dni.isEmpty()) return false;
         return dni.matches("\\d{8}");
     }
 
-    // Método para validar teléfono (9 dígitos)
+    // metodo para validar teléfono (9 dígitos)
     protected boolean validarTelefono(String telefono) {
         if (telefono == null || telefono.isEmpty()) return false;
         return telefono.matches("\\d{9}");

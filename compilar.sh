@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 
-echo "🔨 Compilando proyecto..."
+echo " Compilando proyecto..."
 
 TOMCAT_HOME="$HOME/1-Proyectos_Achiri/Descargas_codigo/Apache_Tomcat/apache-tomcat-9.0.113"
 PROJECT_DIR="$PWD"
@@ -11,13 +11,13 @@ CLASSES_DIR="$WEB_DIR/WEB-INF/classes"
 LIB_DIR="$WEB_DIR/WEB-INF/lib"
 
 # comprobaciones
-[ -d "$SRC_DIR" ] || { echo "❌ No encuentro $SRC_DIR"; exit 1; }
-[ -d "$WEB_DIR/WEB-INF" ] || { echo "❌ No encuentro $WEB_DIR/WEB-INF"; exit 1; }
-[ -d "$TOMCAT_HOME" ] || { echo "❌ No encuentro $TOMCAT_HOME"; exit 1; }
+[ -d "$SRC_DIR" ] || { echo " No encuentro $SRC_DIR"; exit 1; }
+[ -d "$WEB_DIR/WEB-INF" ] || { echo " No encuentro $WEB_DIR/WEB-INF"; exit 1; }
+[ -d "$TOMCAT_HOME" ] || { echo " No encuentro $TOMCAT_HOME"; exit 1; }
 
-echo "📁 Src: $SRC_DIR"
-echo "📁 Web: $WEB_DIR"
-echo "📁 Tomcat: $TOMCAT_HOME"
+echo " Src: $SRC_DIR"
+echo " Web: $WEB_DIR"
+echo " Tomcat: $TOMCAT_HOME"
 
 rm -rf "$CLASSES_DIR"
 mkdir -p "$CLASSES_DIR"
@@ -32,27 +32,27 @@ if [ -d "$TOMCAT_HOME/lib" ]; then
 fi
 CP="${CP#:}"
 
-echo "📦 Compilando clases Java..."
+echo " Compilando clases Java..."
 mapfile -t JAVA_FILES < <(find "$SRC_DIR" -name "*.java" -print)
 if [ ${#JAVA_FILES[@]} -eq 0 ]; then
-  echo "❌ No se encontraron archivos .java en $SRC_DIR"; exit 1
+  echo " No se encontraron archivos .java en $SRC_DIR"; exit 1
 fi
 
 javac -cp "$CP" -d "$CLASSES_DIR" "${JAVA_FILES[@]}"
 
-echo "✅ Compilación exitosa!"
+echo " Compilación exitosa!"
 cd "$WEB_DIR"
 rm -f SistemaGestionAlumnos.war
 jar -cvf SistemaGestionAlumnos.war .
 
-echo "🚀 Desplegando en Tomcat..."
+echo " Desplegando en Tomcat..."
 # borrar despliegue antiguo (evita conflictos)
 rm -rf "$TOMCAT_HOME/webapps/SistemaGestionAlumnos" "$TOMCAT_HOME/webapps/SistemaGestionAlumnos.war" || true
 cp -v SistemaGestionAlumnos.war "$TOMCAT_HOME/webapps/"
 
-echo "✅ WAR copiado."
+echo " WAR copiado."
 
 # intentar iniciar Tomcat si no está corriendo
 "$TOMCAT_HOME/bin/startup.sh" || echo "Si Tomcat ya está corriendo, check logs en $TOMCAT_HOME/logs"
 
-echo "✅ Listo — abre http://localhost:8080/SistemaGestionAlumnos/"
+echo " Listo — abre http://localhost:8080/SistemaGestionAlumnos/"
